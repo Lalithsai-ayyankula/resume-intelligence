@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-line;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-paper text-ink font-body antialiased;
+    font-feature-settings: 'ss01' on, 'cv01' on;
+  }
+
+  ::selection {
+    background: #c6f135;
+    color: #17161b;
+  }
+
+  :focus-visible {
+    outline: 2px solid #17161b;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  .dark :focus-visible {
+    outline-color: #f6f2e9;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  .grid-texture {
+    background-image: linear-gradient(rgba(23, 22, 27, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(23, 22, 27, 0.05) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .grid-texture-dark {
+    background-image: linear-gradient(rgba(246, 242, 233, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(246, 242, 233, 0.06) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .mark-match {
+    background-image: linear-gradient(to top, rgba(198, 241, 53, 0.55) 3px, transparent 3px);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+  }
+
+  .mark-missing {
+    position: relative;
+    color: rgba(23, 22, 27, 0.5);
+  }
+
+  .mark-missing::after {
+    content: '';
+    position: absolute;
+    left: -2px;
+    right: -2px;
+    top: 52%;
+    height: 1.5px;
+    background: #ff5a3c;
+    transform: rotate(-1.5deg);
+  }
+
+  .proof-pin {
+    box-shadow: 0 6px 16px rgba(23, 22, 27, 0.18);
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgba(23, 22, 27, 0.2);
+    border-radius: 4px;
+  }
+}
